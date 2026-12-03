@@ -125,8 +125,7 @@ Karena sistem ini bersifat internal tanpa fitur registrasi publik, gunakan krede
 | **Email** | `admin@inventaris.test` |
 | **Password** | `password` |
 
-## Pengembang
+## Pengembang Aplikasinya
 
-* **Nama:** [Isi Nama Anda]
-* **NIM:** [Isi NIM Anda]
-* **Mata Kuliah:** [Isi Nama Mata Kuliah]
+* **Nama:** Muhammad Rafli Ramadhan
+* **NIM:** 10124462
