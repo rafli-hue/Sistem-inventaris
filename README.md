@@ -56,3 +56,77 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 ## License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+# InvenPro — Sistem Manajemen Inventaris & Aset
+
+**InvenPro** adalah aplikasi web internal berbasis **Laravel** untuk mengelola pendataan aset dan inventaris secara terstruktur. Aplikasi ini dirancang sebagai sistem tertutup khusus pengelola (Administrator) untuk mencatat barang, kategori, lokasi ruangan, kondisi fisik aset, serta asal vendor/supplier dalam satu dashboard yang bersih dan responsif.
+
+## Fitur Utama
+
+* **Autentikasi Internal Admin:** Sistem login tertutup khusus Administrator untuk menjaga keamanan data aset, dilengkapi fitur atur ulang sandi (`/forgot-password`) tanpa pendaftaran publik.
+* **Dashboard Ringkasan:** Menampilkan metrik KPI secara otomatis (Total Unit Aset, Kondisi Baik, Perlu Servis/Rusak, Total Ruangan) serta daftar 5 aset terbaru.
+* **CRUD Master Data:** Pengelolaan data **Kategori**, **Ruangan**, dan **Supplier** menggunakan Bootstrap Modal.
+* **CRUD Data Barang (Relasional):** Pengelolaan data aset utama yang terhubung langsung ke tabel Kategori, Ruangan, dan Supplier, lengkap dengan validasi kode aset unik dan status kondisi (`Baik`, `Perlu Servis`, `Rusak`).
+
+## Teknologi & Struktur Database
+
+* **Framework & Bahasa:** Laravel, PHP 8.3+
+* **Database:** MySQL (`db_inventaris`)
+* **Antarmuka (UI):** Bootstrap 5, Bootstrap Icons, Plus Jakarta Sans
+* **Tabel Utama:** `users`, `kategoris`, `ruangans`, `suppliers`, dan `barangs` (berelasi *One-to-Many* menggunakan Eloquent ORM).
+
+## Cara Instalasi Lokal
+
+Pastikan **PHP 8.3+**, **Composer**, dan **MySQL** (Laragon/XAMPP) sudah terpasang.
+
+1. **Clone repositori**
+   ```bash
+   git clone <url-repositori-github-anda>
+   cd <nama-folder-proyek>
+   ```
+
+2. **Install dependensi**
+   ```bash
+   composer install
+   ```
+
+3. **Salin dan atur file `.env`**
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
+   Buat database MySQL baru bernama `db_inventaris`, lalu sesuaikan konfigurasi database di file `.env`:
+   ```env
+   DB_CONNECTION=mysql
+   DB_HOST=127.0.0.1
+   DB_PORT=3306
+   DB_DATABASE=db_inventaris
+   DB_USERNAME=root
+   DB_PASSWORD=
+   ```
+
+4. **Jalankan migrasi dan seeder (wajib untuk membuat akun Admin)**
+   ```bash
+   php artisan migrate --seed
+   ```
+
+5. **Jalankan server lokal**
+   ```bash
+   php artisan serve
+   ```
+   Buka aplikasi di browser melalui `http://127.0.0.1:8000`.
+
+## Akun Demo Administrator
+
+Karena sistem ini bersifat internal tanpa fitur registrasi publik, gunakan kredensial bawaan hasil *seeder* berikut untuk masuk ke dashboard:
+
+| Keterangan | Detail |
+| :--- | :--- |
+| **Email** | `admin@inventaris.test` |
+| **Password** | `password` |
+
+## Pengembang
+
+* **Nama:** [Isi Nama Anda]
+* **NIM:** [Isi NIM Anda]
+* **Mata Kuliah:** [Isi Nama Mata Kuliah]
