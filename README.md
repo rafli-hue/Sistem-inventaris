@@ -6,7 +6,6 @@ InvenPro adalah aplikasi web berbasis Laravel untuk mengelola data inventaris da
 
 **Permasalahan yang diselesaikan:** pencatatan inventaris yang manual atau tersebar menyulitkan pencarian lokasi barang dan pemantauan kondisi aset, serta membuat data rawan ganda. InvenPro mengatasinya dengan database yang saling berelasi, kode aset yang unik, dan dashboard ringkasan.
 
-Aplikasi dibuat sebagai Tugas Pengganti UTS.
 
 ## Fitur Utama
 
